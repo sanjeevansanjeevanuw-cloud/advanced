@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGAVERSE - All In One Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f4f6fb;--card:#fff;--text:#20243a;--muted:#7c849b;
+ --primary:#6754e8;--second:#e9e6ff;--border:#e9eaf1;
+ --shadow:0 8px 28px #2830520c;
+}
+.dark{
+ --bg:#141625;--card:#202337;--text:#f5f5ff;--muted:#a4a9bd;
+ --second:#343052;--border:#36394e;--shadow:0 8px 28px #0003;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,sans-serif}
+body{background:var(--bg);color:var(--text);transition:.3s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:255px;background:var(--card);padding:24px 17px;
+ position:fixed;height:100vh;overflow:auto;z-index:20;
+ border-right:1px solid var(--border)
+}
+.brand{font-size:25px;font-weight:800;color:var(--primary);margin:0 0 30px 10px}
+.brand span{color:#f19b4b}
+.nav-title{font-size:10px;color:var(--muted);font-weight:700;margin:20px 10px 9px}
+.nav{
+ display:flex;align-items:center;gap:12px;padding:11px;
+ border-radius:10px;color:var(--muted);font-size:12px;
+ text-decoration:none;margin-bottom:4px;cursor:pointer;transition:.2s
+}
+.nav:hover,.nav.active{background:var(--second);color:var(--primary)}
+.nav-icon{font-size:17px;width:24px;text-align:center}
+.main{margin-left:255px;width:calc(100% - 255px);padding:25px 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.topbar h2{font-size:20px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 13px;border-radius:10px}
+.search{padding:11px 15px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;width:min(280px,40vw);outline:none}
+.hero{
+ padding:32px;border-radius:20px;color:white;
+ background:linear-gradient(120deg,#5c48d9,#a16be8);
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;overflow:hidden;margin-bottom:25px
+}
+.hero h1{font-size:clamp(24px,4vw,38px);line-height:1.3}
+.hero p{font-size:13px;margin:12px 0 20px;color:#eee}
+.hero button{background:white;color:#604bd7;padding:11px 20px;border:0;border-radius:9px;font-weight:600}
+.hero-emoji{font-size:95px;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat,.panel,.module-card,.service-panel{background:var(--card);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow)}
+.stat{padding:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat h2{font-size:24px;margin-top:8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 16px;gap:10px}
+.section-head h2{font-size:19px}
+.section-head p{font-size:11px;color:var(--muted)}
+.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.module-card{padding:18px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.module-card:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:0 12px 30px #6754e822}
+.module-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:25px;background:var(--second);margin-bottom:13px}
+.module-card h3{font-size:13px;margin-bottom:5px}
+.module-card p{font-size:10px;color:var(--muted);line-height:1.6}
+.open-label{font-size:10px;color:var(--primary);margin-top:13px;font-weight:600}
+.service-panel{padding:23px;min-height:300px}
+.service-panel h2{font-size:23px;margin-bottom:7px}
+.service-panel>p{font-size:12px;color:var(--muted);margin-bottom:20px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tool-box{background:var(--bg);border:1px solid var(--border);padding:18px;border-radius:13px}
+.tool-box h3{font-size:14px;margin-bottom:12px}
+.tool-box p{font-size:12px;color:var(--muted);margin:8px 0}
+.field{width:100%;padding:11px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);margin:6px 0;outline:none}
+.btn{border:0;background:var(--primary);color:white;padding:10px 17px;border-radius:8px;font-size:12px;margin-top:7px}
+.btn:hover{filter:brightness(.9)}
+.btn.secondary{background:var(--second);color:var(--primary)}
+.output{background:var(--second);padding:12px;border-radius:8px;margin-top:10px;font-size:12px;white-space:pre-wrap}
+.back{margin-bottom:18px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.product{background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border)}
+.product img{width:100%;height:120px;object-fit:cover;border-radius:9px}
+.product h4{font-size:12px;margin:8px 0}
+.product p{font-size:12px;color:var(--primary)}
+.product button{width:100%}
+.list-item{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid var(--border);font-size:12px;gap:10px}
+.list-item button{border:0;background:#ffe6e8;color:#d33;padding:5px 9px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:11px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:35px 0}
+.toast{position:fixed;bottom:25px;right:25px;background:#202337;color:white;padding:14px 22px;border-radius:10px;z-index:99;opacity:0;transform:translateY(15px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+@media(max-width:1100px){.modules{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){
+ .sidebar{transform:translateX(-100%);transition:.3s}
+ .sidebar.show{transform:translateX(0)}
+ .main{margin:0;width:100%;padding:17px}
+ .mobile-menu{display:inline-block}
+ .modules{grid-template-columns:repeat(2,1fr)}
+ .hero-emoji{font-size:55px}
+}
+@media(max-width:480px){
+ .modules{grid-template-columns:1fr 1fr;gap:9px}
+ .module-card{padding:12px}
+ .stats{gap:8px}
+ .stat{padding:12px}
+ .tool-grid{grid-template-columns:1fr}
+ .product-grid{grid-template-columns:1fr 1fr}
+ .hero{padding:22px}
+ .hero-emoji{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+ <div class="brand">MEGA<span>VERSE.</span></div>
+ <div class="nav-title">MAIN MENU</div>
+ <div class="nav active" onclick="home()"><span class="nav-icon">🏠</span>Dashboard</div>
+ <div class="nav-title">ALL 30 SERVICES</div>
+ <div id="sideLinks"></div>
+ <div class="nav-title">SETTINGS</div>
+ <div class="nav" onclick="toggleTheme()">🌙 Change Theme</div>
+ <div class="nav" onclick="login()">👤 Login / Register</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="topbar">
+ <div style="display:flex;align-items:center;gap:12px">
+  <button class="icon-btn mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button>
+  <div><h2 id="pageTitle">Dashboard</h2><p style="font-size:11px;color:var(--muted)">Welcome to your digital world!</p></div>
+ </div>
+ <div class="top-actions">
+  <input class="search" id="globalSearch" placeholder="🔍 Search services..." oninput="searchModules()">
+  <button class="icon-btn" onclick="notify()">🔔</button>
+  <button class="icon-btn" onclick="toggleTheme()">🌙</button>
+ </div>
+</div>
+
+<!-- HOME DASHBOARD -->
+<div id="dashboard">
+ <div class="hero">
+  <div>
+   <h1>Everything You Need.<br>One Digital World.</h1>
+   <p>Shopping, education, gaming, business and entertainment in one place.</p>
+   <button onclick="document.getElementById('allServices').scrollIntoView({behavior:'smooth'})">Explore 30 Services →</button>
+  </div>
+  <div class="hero-emoji">🚀</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span>Available Services</span><h2>30+</h2></div>
+  <div class="stat"><span>Categories</span><h2>10</h2></div>
+  <div class="stat"><span>Platform Status</span><h2 style="color:#16a879">● Active</h2></div>
+  <div class="stat"><span>Experience</span><h2>24/7</h2></div>
+ </div>
+
+ <div class="section-head" id="allServices">
+  <div><h2>Explore All Services ✨</h2><p>Click any module to open its individual workspace.</p></div>
+ </div>
+ <div class="modules" id="moduleGrid"></div>
+</div>
+
+<!-- MODULE WORKSPACE -->
+<div id="workspace" class="hidden">
+ <button class="btn secondary back" onclick="home()">← Back to Dashboard</button>
+ <div id="workspaceContent" class="service-panel"></div>
+</div>
+
+<footer>© 2026 MEGAVERSE | ALL-IN-ONE DIGITAL PLATFORM<br>Made with ❤️ for everyone</footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const modules=[
+["🛍️","Online Shopping","Products, shopping cart and wishlist","Shopping"],
+["🍕","Food Ordering","Restaurant menu and food orders","Food"],
+["🎮","Gaming Zone","Play interactive mini games","Games"],
+["📚","E-Learning","Online courses and study resources","Learning"],
+["📝","Online Examination","Take tests and view your score","Exam"],
+["🤖","AI Assistant","Interactive chatbot interface","AI"],
+["✈️","Travel Booking","Explore trips and destinations","Travel"],
+["🎬","Entertainment","Movie and media gallery","Movies"],
+["💼","Job Portal","Discover job opportunities","Jobs"],
+["🏠","Real Estate","Explore properties and houses","Property"],
+["💪","Health & Fitness","Fitness goals and workout tracker","Fitness"],
+["🏦","Banking UI","Bank balance and transactions demo","Bank"],
+["🌤️","Weather Dashboard","Weather information interface","Weather"],
+["📰","News Portal","Latest news and headlines","News"],
+["📱","Social Media","Create posts and interact","Social"],
+["💬","Chat System","Simple messaging interface","Chat"],
+["🎟️","Event Booking","Explore events and tickets","Events"],
+["🎵","Music Player","Listen to audio tracks","Music"],
+["📖","Digital Library","Browse books and resources","Library"],
+["📄","Resume Builder","Create a professional resume","Resume"],
+["🧮","Calculator","Calculate mathematical problems","Calculator"],
+["✅","To-Do List","Manage your daily tasks","Todo"],
+["📒","Notes App","Write and save notes","Notes"],
+["💰","Expense Tracker","Track income and expenses","Expense"],
+["❓","Quiz Portal","Test your knowledge","Quiz"],
+["📊","Survey Portal","Create feedback and surveys","Survey"],
+["💊","Online Pharmacy","Browse medicine catalogue demo","Pharmacy"],
+["👕","Fashion Store","Explore fashion collections","Fashion"],
+["🎧","Customer Support","Customer help and feedback","Support"],
+["📈","Admin Dashboard","Platform management overview","Admin"]
+];
+
+const descriptions={
+Shopping:"Discover products and manage your shopping experience.",
+Food:"Explore delicious food and add your favourite meals to your cart.",
+Games:"Have fun with interactive games.",
+Learning:"Explore learning materials and educational resources.",
+Exam:"Answer questions and test your knowledge.",
+AI:"Chat with your virtual assistant.",
+Travel:"Explore destinations and plan your trips.",
+Movies:"Browse movies and entertainment.",
+Jobs:"Discover career opportunities.",
+Property:"Browse properties and real estate.",
+Fitness:"Track your health and fitness activities.",
+Bank:"A sample banking dashboard. No real transactions.",
+Weather:"A sample weather information dashboard.",
+News:"Explore news and information.",
+Social:"Share updates and create posts.",
+Chat:"Send messages in a local demo chat.",
+Events:"Explore events and booking information.",
+Music:"Play your own audio files.",
+Library:"Explore digital books.",
+Resume:"Create your own resume.",
+Calculator:"Perform basic calculations.",
+Todo:"Organize daily activities.",
+Notes:"Save personal notes in your browser.",
+Expense:"Manage income and expenses.",
+Quiz:"Play quizzes and see your score.",
+Survey:"Collect feedback using a sample survey.",
+Pharmacy:"Browse a sample pharmacy catalogue.",
+Fashion:"Discover clothing and accessories.",
+Support:"Send customer support messages.",
+Admin:"View sample platform statistics."
+};
+
+let cart=[],wishlist=[],tasks=[],notes=[],expenses=[],posts=[],messages=[],currentModule="";
+let balance=10000;
+
+function build(){
+ const grid=document.getElementById("moduleGrid");
+ const links=document.getElementById("sideLinks");
+ modules.forEach((m,i)=>{
+  grid.innerHTML+=`<div class="module-card" data-name="${m[1].toLowerCase()}" onclick="openModule(${i})">
+   <div class="module-icon">${m[0]}</div><h3>${m[1]}</h3>
+   <p>${m[2]}</p><div class="open-label">OPEN MODULE →</div></div>`;
+  links.innerHTML+=`<div class="nav" onclick="openModule(${i})">${m[0]} ${m[1]}</div>`;
+ });
+}
+
+function home(){
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("workspace").classList.add("hidden");
+ document.getElementById("pageTitle").innerText="Dashboard";
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ document.getElementById("sidebar").classList.remove("show");
+}
+
+function openModule(i){
+ let m=modules[i];
+ currentModule=m[3];
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("workspace").classList.remove("hidden");
+ document.getElementById("pageTitle").innerText=m[1];
+ document.getElementById("sidebar").classList.remove("show");
+ document.getElementById("workspaceContent").innerHTML=
+ `<h2>${m[0]} ${m[1]}</h2><p>${descriptions[m[3]]}</p><div id="toolArea"></div>`;
+ renderTool(m[3]);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function field(placeholder,id,type="text"){
+ return `<input class="field" id="${id}" type="${type}" placeholder="${placeholder}">`;
+}
+function box(title,content){
+ return `<div class="tool-box"><h3>${title}</h3>${content}</div>`;
+}
+function btn(text,action){
+ return `<button class="btn" onclick="${action}">${text}</button>`;
+}
+function output(id){return `<div class="output" id="${id}">Your results will appear here.</div>`}
+
+function renderTool(type){
+ let a=document.getElementById("toolArea");
+ let html="";
+
+ switch(type){
+
+ case "Shopping":
+ case "Fashion":
+ case "Pharmacy":
+ case "Food":{
+ const items=type==="Food"?[
+ ["Chicken Biryani",220,"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=400"],
+ ["Pizza",250,"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=400"],
+ ["Pasta",180,"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400"],
+ ["Burger",150,"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"]
+ ]:[
+ ["Premium Product",799,"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"],
+ ["Smart Gadget",1299,"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"],
+ ["Classic Collection",499,"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"],
+ ["Modern Style",999,"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400"]
+ ];
+ html=box("🛒 Explore Products",`<div class="product-grid">${items.map((p,i)=>`
+ <div class="product"><img src="${p[2]}" alt="${p[0]}"><h4>${p[0]}</h4><p>₹${p[1]}</p>
+ <button class="btn" onclick="addProduct('${p[0]}',${p[1]})">Add to Cart</button>
+ <button class="btn secondary" onclick="wish('${p[0]}')">♡ Wishlist</button></div>`).join("")}</div>`);
+ html+=box("Your Cart",`<div id="cartList">No items yet.</div><h3 id="cartTotal">Total: ₹0</h3>${btn("Checkout Demo","checkout()")}`);
+ break;
+ }
+
+ case "Games":
+ html=box("🎯 Number Guessing Game",`<p>Guess a number between 1 and 10.</p>${field("Enter number","guess","number")}${btn("Check Answer","guessGame()")}${output("gameResult")}`);
+ html+=box("🧠 Memory Challenge",`<p>Remember this sequence:</p><h2 id="memory">⭐ 🍎 🚀</h2>${field("Type the sequence","memoryAnswer")}${btn("Check","checkMemory()")}${output("memoryResult")}`);
+ break;
+
+ case "Learning":
+ case "Library":
+ html=box("📚 Learning Resources",`<div class="list-item">HTML & CSS <span>Beginner</span></div><div class="list-item">Python Programming <span>Intermediate</span></div><div class="list-item">JavaScript <span>Advanced</span></div><div class="list-item">Database Management <span>Course</span></div><div class="list-item">Computer Networks <span>Study notes</span></div>${btn("Start Learning","toast('Learning module opened!')")}`);
+ html+=box("Study Notes",field("Write a topic to study","studyTopic")+btn("Save Topic","saveStudy()")+output("studyResult"));
+ break;
+
+ case "Exam":
+ case "Quiz":
+ html=box("📝 Quick Quiz",`<p>1. What does HTML stand for?</p><select class="field" id="q1"><option value="">Select answer</option><option>Hyper Text Markup Language</option><option>High Text Machine Language</option></select><p>2. Which language is used for styling websites?</p><select class="field" id="q2"><option value="">Select answer</option><option>Python</option><option>CSS</option><option>Java</option></select><p>3. Which symbol starts a JavaScript comment?</p><select class="field" id="q3"><option value="">Select answer</option><option>//</option><option>##</option><option>**</option></select>${btn("Submit Test","submitQuiz()")}${output("quizResult")}`);
+ break;
+
+ case "AI":
+ html=box("🤖 Virtual Assistant",`<div id="chatOutput" class="output">Hello! Welcome. Ask me a question.</div>${field("Type your message","aiMessage")}${btn("Send Message","aiChat()")}`);
+ break;
+
+ case "Travel":
+ html=box("✈️ Travel Planner",`<p>Choose your destination.</p><select class="field" id="destination"><option>Chennai</option><option>Ooty</option><option>Goa</option><option>Kerala</option><option>Delhi</option><option>Singapore</option></select>${field("Travel date","travelDate","date")}${field("Number of travellers","travellers","number")}${btn("Plan My Trip","planTrip()")}${output("travelResult")}`);
+ break;
+
+ case "Movies":
+ case "News":
+ case "Social":
+ html=box(type==="Social"?"Create a Post":"Explore Content",`${field("Write something...","postText")}${btn("Publish","publishPost()")}<div id="postList"></div>`);
+ break;
+
+ case "Jobs":
+ html=box("💼 Job Opportunities",`<div class="list-item">Web Developer <b>₹25,000/month</b></div><div class="list-item">Python Developer <b>₹30,000/month</b></div><div class="list-item">UI Designer <b>₹22,000/month</b></div>${field("Enter your name","jobName")}${field("Email address","jobEmail","email")}${btn("Apply for Job","applyJob()")}${output("jobResult")}`);
+ break;
+
+ case "Property":
+ html=box("🏠 Property Listings",`<div class="list-item">Modern Apartment <b>₹45 Lakhs</b></div><div class="list-item">Family Villa <b>₹80 Lakhs</b></div><div class="list-item">2 BHK House <b>₹35 Lakhs</b></div>${field("Preferred city","propertyCity")}${btn("Search Properties","propertySearch()")}${output("propertyResult")}`);
+ break;
+
+ case "Fitness":
+ html=box("💪 Fitness Tracker",`${field("Daily steps","steps","number")}${field("Water consumed (litres)","water","number")}${field("Workout minutes","workout","number")}${btn("Calculate Progress","fitness()")}${output("fitnessResult")}`);
+ break;
+
+ case "Bank":
+ html=box("🏦 Sample Banking Dashboard",`<h2>₹${balance.toLocaleString("en-IN")}</h2><p>Demo account balance</p>${field("Transaction amount","bankAmount","number")}<div style="display:flex;gap:10px">${btn("Deposit","bankAction('deposit')")}${btn("Withdraw","bankAction('withdraw')")}</div>${output("bankResult")}<p style="color:var(--muted)">Demo only. No real bank connection.</p>`);
+ break;
+
+ case "Weather":
+ html=box("🌤️ Weather Information",`<p>Sample weather display. Live weather requires a weather API.</p><select class="field" id="city"><option>Erode</option><option>Chennai</option><option>Coimbatore</option><option>Bangalore</option></select>${btn("View Sample Weather","weather()")}${output("weatherResult")}`);
+ break;
+
+ case "Chat":
+ case "Support":
+ html=box("💬 Messaging Centre",`<div id="messages" class="output">Welcome to the messaging centre.</div>${field("Type message","messageText")}${btn("Send","sendMessage()")}`);
+ break;
+
+ case "Events":
+ html=box("🎟️ Upcoming Events",`<div class="list-item">Music Festival <b>₹499</b></div><div class="list-item">Technology Expo <b>₹299</b></div><div class="list-item">College Cultural Fest <b>₹199</b></div>${field("Your name","eventName")}${btn("Book Ticket Demo","bookEvent()")}${output("eventResult")}`);
+ break;
+
+ case "Music":
+ html=box("🎵 Music Player",`<p>Choose an audio file from your device.</p><input type="file" accept="audio/*" class="field" id="audioFile" onchange="loadMusic(event)"><audio id="audioPlayer" controls style="width:100%;margin-top:15px"></audio>`);
+ break;
+
+ case "Resume":
+ html=box("📄 Resume Builder",`${field("Full name","resumeName")}${field("Email","resumeEmail","email")}${field("Education","resumeEducation")}${field("Skills","resumeSkills")}${field("Career objective","resumeObjective")}${btn("Generate Resume","makeResume()")}<div id="resumeResult"></div>`);
+ break;
+
+ case "Calculator":
+ html=box("🧮 Calculator",`${field("First number","num1","number")}${field("Second number","num2","number")}<select class="field" id="operator"><option value="+">Addition (+)</option><option value="-">Subtraction (-)</option><option value="*">Multiplication (×)</option><option value="/">Division (÷)</option></select>${btn("Calculate","calculate()")}${output("calcResult")}`);
+ break;
+
+ case "Todo":
+ html=box("✅ My Tasks",`${field("Enter a new task","taskInput")}${btn("Add Task","addTask()")}<div id="taskList"></div>`);
+ break;
+
+ case "Notes":
+ html=box("📒 Personal Notes",`<textarea class="field" rows="5" id="noteText" placeholder="Write your notes..."></textarea>${btn("Save Note","saveNote()")}<div id="notesList"></div>`);
+ break;
+
+ case "Expense":
+ html=box("💰 Expense Tracker",`${field("Description","expenseName")}${field("Amount","expenseAmount","number")}<select class="field" id="expenseType"><option>Expense</option><option>Income</option></select>${btn("Add Transaction","addExpense()")}<div id="expenseList"></div><h3 id="expenseTotal">Net Balance: ₹0</h3>`);
+ break;
+
+ case "Survey":
+ html=box("📊 Customer Feedback",`<p>How would you rate our website?</p><select class="field" id="rating"><option>Excellent</option><option>Good</option><option>Satisfactory</option><option>Needs Improvement</option></select>${field("Your feedback","feedback")}${btn("Submit Feedback","submitSurvey()")}${output("surveyResult")}`);
+ break;
+
+ case "Admin":
+ html=box("📈 Admin Dashboard",`<div class="stats"><div class="stat"><span>Modules</span><h2>30</h2></div><div class="stat"><span>Orders (Demo)</span><h2>${cart.length}</h2></div><div class="stat"><span>Tasks</span><h2>${tasks.length}</h2></div><div class="stat"><span>Notes</span><h2>${notes.length}</h2></div></div><p>Platform overview and sample statistics.</p>`);
+ break;
+ }
+ a.innerHTML=html;
+ if(type==="Todo")renderTasks();
+ if(type==="Notes")renderNotes();
+ if(type==="Expense")renderExpenses();
+ if(type==="Social"||type==="Movies"||type==="News")renderPosts();
+ if(type==="Shopping"||type==="Fashion"||type==="Pharmacy"||type==="Food")renderCart();
+}
+
+function toast(s){
+ const t=document.getElementById("toast");t.innerText=s;t.classList.add("show");
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2500);
+}
+function toggleTheme(){document.body.classList.toggle("dark")}
+function notify(){toast("You are all caught up! 🔔")}
+function login(){let n=prompt("Enter your name:");if(n)toast("Welcome "+n+"!")}
+function searchModules(){
+ let q=document.getElementById("globalSearch").value.toLowerCase();
+ home();
+ document.querySelectorAll(".module-card").forEach(c=>c.classList.toggle("hidden",!c.dataset.name.includes(q)));
+}
+
+function addProduct(name,price){
+ let item=cart.find(x=>x.name===name);
+ if(item)item.qty++;else cart.push({name,price,qty:1});
+ renderCart();toast(name+" added to cart!");
+}
+function wish(name){if(!wishlist.includes(name))wishlist.push(name);toast(name+" added to wishlist! ♡")}
+function renderCart(){
+ let el=document.getElementById("cartList");if(!el)return;
+ el.innerHTML=cart.length?cart.map((x,i)=>`<div class="list-item">${x.name} × ${x.qty} <b>₹${x.price*x.qty}</b><button onclick="removeCart(${i})">Remove</button></div>`).join(""):"No items yet.";
+ let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ document.getElementById("cartTotal").innerText="Total: ₹"+total;
+}
+function removeCart(i){cart.splice(i,1);renderCart()}
+function checkout(){if(!cart.length)return toast("Your cart is empty!");toast("Demo checkout successful!");cart=[];renderCart()}
+
+function guessGame(){
+ let n=Number(document.getElementById("guess").value);
+ document.getElementById("gameResult").innerText=n===7?"🎉 Correct! You won!": "Try again! The secret number is 7.";
+}
+function checkMemory(){
+ let v=document.getElementById("memoryAnswer").value.trim();
+ document.getElementById("memoryResult").innerText=v==="⭐ 🍎 🚀"?"Correct! Great memory!":"Incorrect. Try the sequence again.";
+}
+function saveStudy(){document.getElementById("studyResult").innerText="Saved topic: "+document.getElementById("studyTopic").value}
+function submitQuiz(){
+ let score=(document.getElementById("q1").selectedIndex===1?1:0)+(document.getElementById("q2").value==="CSS"?1:0)+(document.getElementById("q3").value==="//"?1:0);
+ document.getElementById("quizResult").innerText="Your score: "+score+"/3";
+}
+function aiChat(){
+ let input=document.getElementById("aiMessage"),v=input.value.trim();if(!v)return;
+ let out=document.getElementById("chatOutput");
+ out.innerText+="\nYou: "+v+"\nAssistant: I am a demo assistant. I can help with general website navigation. Connect an AI API for intelligent answers.";
+ input.value="";
+}
+function planTrip(){
+ document.getElementById("travelResult").innerText="Trip planned for "+document.getElementById("destination").value+". Travellers: "+document.getElementById("travellers").value+".";
+}
+function publishPost(){
+ let v=document.getElementById("postText").value.trim();if(!v)return;
+ posts.unshift(v);renderPosts();document.getElementById("postText").value="";toast("Published!");
+}
+function renderPosts(){
+ let el=document.getElementById("postList");if(el)el.innerHTML=posts.map(p=>`<div class="output">${escapeHTML(p)}<p>❤️ Like</p></div>`).join("");
+}
+function applyJob(){document.getElementById("jobResult").innerText="Demo application received for "+document.getElementById("jobName").value}
+function propertySearch(){document.getElementById("propertyResult").innerText="Showing sample property results for "+document.getElementById("propertyCity").value}
+function fitness(){
+ let s=Number(document.getElementById("steps").value),w=Number(document.getElementById("water").value),m=Number(document.getElementById("workout").value);
+ document.getElementById("fitnessResult").innerText="Steps: "+s+"\nWater: "+w+" litres\nWorkout: "+m+" minutes";
+}
+function bankAction(type){
+ let amount=Number(document.getElementById("bankAmount").value);
+ if(amount<=0||!Number.isFinite(amount))return toast("Enter a valid amount");
+ if(type==="withdraw"&&amount>balance)return toast("Insufficient balance");
+ balance+=type==="deposit"?amount:-amount;
+ document.getElementById("workspaceContent").querySelector("h2").innerText="🏦 Sample Banking Dashboard";
+ renderTool("Bank");
+ toast("Demo transaction complete");
+}
+function weather(){
+ document.getElementById("weatherResult").innerText="Sample weather for "+document.getElementById("city").value+": ☀️ Sunny, 29°C. This is sample data, not a live forecast.";
+}
+function sendMessage(){
+ let v=document.getElementById("messageText").value.trim();if(!v)return;
+ messages.push(v);
+ document.getElementById("messages").innerText=messages.join("\n");
+ document.getElementById("messageText").value="";
+}
+function bookEvent(){document.getElementById("eventResult").innerText="Demo ticket reserved for "+document.getElementById("eventName").value}
+function loadMusic(e){
+ let file=e.target.files[0];if(file){let url=URL.createObjectURL(file);document.getElementById("audioPlayer").src=url}
+}
+function makeResume(){
+ let name=document.getElementById("resumeName").value;
+ let el=document.getElementById("resumeResult");
+ el.innerHTML=`<div class="output"><h2>${escapeHTML(name)}</h2><p>${escapeHTML(document.getElementById("resumeEmail").value)}</p><hr><b>Education</b><p>${escapeHTML(document.getElementById("resumeEducation").value)}</p><b>Skills</b><p>${escapeHTML(document.getElementById("resumeSkills").value)}</p><b>Objective</b><p>${escapeHTML(document.getElementById("resumeObjective").value)}</p></div><button class="btn" onclick="window.print()">Print / Save PDF</button>`;
+}
+function calculate(){
+ let x=Number(document.getElementById("num1").value),y=Number(document.getElementById("num2").value),op=document.getElementById("operator").value;
+ if(!document.getElementById("num1").value||!document.getElementById("num2").value)return toast("Enter both numbers");
+ if(op==="/"&&y===0)return toast("Cannot divide by zero");
+ let r=op==="+"?x+y:op==="-"?x-y:op==="*"?x*y:x/y;
+ document.getElementById("calcResult").innerText="Result: "+r;
+}
+function addTask(){
+ let v=document.getElementById("taskInput").value.trim();if(!v)return;
+ tasks.push(v);document.getElementById("taskInput").value="";renderTasks();
+}
+function renderTasks(){
+ let el=document.getElementById("taskList");if(!el)return;
+ el.innerHTML=tasks.map((t,i)=>`<div class="list-item"><span>${escapeHTML(t)}</span><button onclick="deleteTask(${i})">Delete</button></div>`).join("");
+}
+function deleteTask(i){tasks.splice(i,1);renderTasks()}
+function saveNote(){
+ let v=document.getElementById("noteText").value.trim();if(!v)return;
+ notes.push(v);document.getElementById("noteText").value="";renderNotes();
+}
+function renderNotes(){
+ let el=document.getElementById("notesList");if(!el)return;
+ el.innerHTML=notes.map((n,i)=>`<div class="list-item">${escapeHTML(n)}<button onclick="deleteNote(${i})">Delete</button></div>`).join("");
+}
+function deleteNote(i){notes.splice(i,1);renderNotes()}
+function addExpense(){
+ let name=document.getElementById("expenseName").value.trim(),amount=Number(document.getElementById("expenseAmount").value),type=document.getElementById("expenseType").value;
+ if(!name||amount<=0)return toast("Enter valid details");
+ expenses.push({name,amount,type});renderExpenses();
+}
+function renderExpenses(){
+ let el=document.getElementById("expenseList");if(!el)return;
+ el.innerHTML=expenses.map(x=>`<div class="list-item">${escapeHTML(x.name)} <b>${x.type==="Income"?"+":"-"}₹${x.amount}</b></div>`).join("");
+ let total=expenses.reduce((s,x)=>s+(x.type==="Income"?x.amount:-x.amount),0);
+ document.getElementById("expenseTotal").innerText="Net Balance: ₹"+total;
+}
+function submitSurvey(){
+ document.getElementById("surveyResult").innerText="Thank you! Your rating: "+document.getElementById("rating").value+". Feedback submitted.";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+build();
+</script>
+</body>
+</html>
